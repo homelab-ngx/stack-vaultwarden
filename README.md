@@ -100,6 +100,44 @@ To restore, or to move an existing install in:
 3. Start the service.
 
 <!-- manifest:start -->
+<!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
+
+## Grants
+
+You approve each of these before the stack starts.
+
+- Route: `vault.<your domain>` to port 8222 in the stack.
+
+## Variables
+
+| Name | Kind | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `ADMIN_TOKEN` | secret | no |  | The token for the admin page at /admin, where you invite users. A long random string, or its Argon2 hash. Unset, the admin page is off. |
+| `OIDC_ISSUER_URL` | env | no |  | Your OIDC provider's issuer URL, such as https://auth.example.com. Set it with the two below to sign in through the provider. |
+| `OIDC_CLIENT_ID` | env | no |  | The client ID the provider gave Vaultwarden. |
+| `OIDC_CLIENT_SECRET` | secret | no |  | The client secret the provider gave Vaultwarden. |
+
+## Backup
+
+The stack recommends these folders. None is backed up until you add it to a backup.
+
+- Database copy: `/var/backup/vaultwarden` in the stack.
+- Vaultwarden data: `/var/lib/vaultwarden` in the stack.
+  - Without `/db.sqlite3*`. The live database. The database copy covers it.
+  - Without `/icon_cache/**`. Website icons it downloads again.
+  - Without `/tmp/**`. Temporary files.
+
+A backup run starts `vaultwarden-dump.service` in the stack and waits for it before it copies.
+
+## Health
+
+An update is kept when all of this holds, and rolled back when it does not.
+
+- `vaultwarden.service` is active.
+- Port 8222 answers at `/alive`.
+
+Manifest version 9, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+
 <!-- manifest:end -->
 
 ## License
