@@ -48,9 +48,9 @@ sign-in, not the key that unlocks the vault.
 1. In your provider, add a client with a client secret and the redirect URL
    `https://vault.<your domain>/identity/connect/oidc-signin`.
 2. Vaultwarden asks for the scopes `openid email profile`. It needs the
-   `email` claim, and takes the name from `preferred_username`. A
-   provider that sends `email_verified` as false is refused; one that
-   sends no `email_verified` is refused too.
+   `email` claim, and takes the name from `preferred_username`. At an
+   account's first single sign-on it also needs `email_verified` to be
+   true, and refuses the sign-in when the claim is false or missing.
 3. Set `OIDC_ISSUER_URL` to the `issuer` its discovery document names
    (such as `https://auth.example.com`), `OIDC_CLIENT_ID` and
    `OIDC_CLIENT_SECRET` on the stack's page, or with
