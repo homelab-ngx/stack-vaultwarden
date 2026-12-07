@@ -1,24 +1,25 @@
 {
-  "version": 13,
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.0",
   "name": "vaultwarden",
   "nixpkgs": "nixos-unstable",
-  "icon": "vaultwarden",
-  "routes": [{ "host": "vault", "port": 8222 }],
+  "services": [{ "unit": "vaultwarden.service", "package": "config.services.vaultwarden.package" }],
+  "grants": {
+    "routes": [{ "host": "vault", "port": 8222 }]
+  },
   "variables": [
     {
       "name": "ADMIN_TOKEN",
       "kind": "secret",
-      "description": "The token for the admin page at /admin, where you invite users. A long random string, or its Argon2 hash. Unset, the admin page is off.",
-      "required": false
+      "description": "The token for the admin page at /admin, where you invite users. A long random string, or its Argon2 hash. Unset, the admin page is off."
     },
     {
       "name": "OIDC_ISSUER_URL",
       "kind": "env",
-      "description": "Your OIDC provider's issuer URL, such as https://auth.example.com. Set it with the two below to sign in through the provider.",
-      "required": false
+      "description": "Your OIDC provider's issuer URL, such as https://auth.example.com. Set it with the two below to sign in through the provider."
     },
-    { "name": "OIDC_CLIENT_ID", "kind": "env", "description": "The client ID the provider gave Vaultwarden.", "required": false },
-    { "name": "OIDC_CLIENT_SECRET", "kind": "secret", "description": "The client secret the provider gave Vaultwarden.", "required": false }
+    { "name": "OIDC_CLIENT_ID", "kind": "env", "description": "The client ID the provider gave Vaultwarden." },
+    { "name": "OIDC_CLIENT_SECRET", "kind": "secret", "description": "The client secret the provider gave Vaultwarden." }
   ],
   "backup": {
     "prepare": "vaultwarden-dump.service",
@@ -35,11 +36,5 @@
       }
     ]
   },
-  "health": {
-    "units": ["vaultwarden.service"],
-    "http": { "port": 8222, "path": "/alive" }
-  },
-  "services": [
-    { "unit": "vaultwarden.service", "icon": "vaultwarden", "package": "config.services.vaultwarden.package" }
-  ]
+  "health": { "http": { "port": 8222, "path": "/alive" } }
 }
