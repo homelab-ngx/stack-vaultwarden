@@ -1,9 +1,18 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "vaultwarden",
+  "description": "Vaultwarden password manager server compatible with Bitwarden clients.",
   "nixpkgs": "nixos-unstable",
-  "services": [{ "unit": "vaultwarden.service", "package": "config.services.vaultwarden.package" }],
+  "services": [
+    {
+      "unit": "vaultwarden.service",
+      "label": "Vaultwarden",
+      "description": "Bitwarden-compatible password manager server written in Rust.",
+      "upstream": "https://github.com/dani-garcia/vaultwarden",
+      "package": "config.services.vaultwarden.package"
+    }
+  ],
   "grants": {
     "routes": [{ "host": "vault", "port": 8222 }]
   },
